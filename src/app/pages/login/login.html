@@ -1,0 +1,73 @@
+<section class="auth-card card shadow" aria-labelledby="login-title">
+  <div class="card-body p-4 p-sm-5">
+    <h1 id="login-title" class="h3 mb-2">Entrar</h1>
+    <p class="text-secondary mb-4">
+      Demonstração local, sem servidor. A senha não é gravada no navegador.
+    </p>
+
+    <div class="alert alert-info" role="note">
+      <p class="fw-semibold mb-2">Conta de demonstração</p>
+      <p class="mb-1">
+        E-mail
+        <span class="font-monospace">{{ demoEmail }}</span>
+      </p>
+      <p class="mb-3">
+        Senha
+        <span class="font-monospace">{{ demoPassword }}</span>
+      </p>
+      <button type="button" class="btn btn-outline-primary" (click)="fillDemo()">
+        Preencher conta de demonstração
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p class="visually-hidden">Todos os campos são obrigatórios.</p>
+      <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          class="form-control"
+          formControlName="email"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          [class.is-invalid]="!!emailError()"
+          [attr.aria-invalid]="emailError() ? 'true' : 'false'"
+          [attr.aria-describedby]="emailError() ? 'email-error' : null"
+        />
+        @if (emailError(); as message) {
+          <p id="email-error" class="invalid-feedback d-block" role="alert">{{ message }}</p>
+        }
+      </div>
+
+      <app-password-field
+        inputId="password"
+        label="Senha"
+        autocomplete="current-password"
+        [control]="form.controls.password"
+        [invalid]="!!passwordError()"
+        [describedBy]="passwordDescribedBy()"
+      >
+        <p id="password-hint" class="form-text mb-0">Mínimo de 8 caracteres.</p>
+        @if (passwordError(); as message) {
+          <p id="password-error" class="invalid-feedback d-block" role="alert">{{ message }}</p>
+        }
+      </app-password-field>
+
+      @if (authError(); as message) {
+        <div id="auth-error" class="alert alert-danger" role="alert">{{ message }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary w-100">Entrar</button>
+    </form>
+
+    <p class="text-center mt-4 mb-0">
+      Não tem conta?
+      <a routerLink="/cadastro">Criar conta</a>
+    </p>
+  </div>
+</section>

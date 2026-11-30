@@ -1,0 +1,53 @@
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell">
+  <header class="app-header">
+    <nav class="navbar navbar-expand" aria-label="Principal">
+      <div class="container flex-wrap gap-2">
+        <a class="navbar-brand mb-0" routerLink="/login">Login</a>
+        <div class="d-flex flex-wrap gap-2 ms-auto">
+          @if (auth.user(); as user) {
+            <a
+              class="btn btn-outline-light"
+              routerLink="/dashboard"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              Painel
+            </a>
+            <button type="button" class="btn btn-light" (click)="logout()">
+              Sair<span class="visually-hidden"> da conta de {{ user.name }}</span>
+            </button>
+          } @else {
+            <a
+              class="btn btn-outline-light"
+              routerLink="/login"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              Entrar
+            </a>
+            <a
+              class="btn btn-light"
+              routerLink="/cadastro"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              Criar conta
+            </a>
+          }
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="app-main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer text-center">
+    <p class="mb-0">
+      <a href="https://github.com/Godoy94" rel="noopener noreferrer">Gustavo Godoy</a>
+      · São Paulo, SP
+    </p>
+  </footer>
+</div>
