@@ -1,0 +1,21 @@
+<section class="auth-card card shadow" aria-labelledby="dashboard-title">
+  <div class="card-body p-4 p-sm-5">
+    @if (auth.user(); as user) {
+      <h1 id="dashboard-title" class="h3 mb-3">Painel</h1>
+      <p class="mb-3">
+        Olá, <span class="fw-semibold">{{ user.name }}</span>.
+      </p>
+      <p class="text-secondary">
+        Esta área só abre com uma sessão autenticada. Sem sessão, o guarda de rota devolve a
+        navegação para a entrada.
+      </p>
+      <dl class="mb-4">
+        <dt class="fw-semibold">E-mail</dt>
+        <dd class="mb-2">{{ user.email }}</dd>
+        <dt class="fw-semibold">Senha</dt>
+        <dd class="mb-0">Não é armazenada no navegador.</dd>
+      </dl>
+      <button type="button" class="btn btn-outline-danger" (click)="logout()">Sair</button>
+    }
+  </div>
+</section>
