@@ -2,7 +2,9 @@
 
 Página de entrada reescrita como aplicação Angular. O repositório começou com um formulário estático em HTML e CSS, sobre a foto colorida que continua no fundo. Agora há entrada, cadastro e um painel protegido, com validação em português e sem servidor.
 
-Demonstração publicada: [https://login-html-eight.vercel.app](https://login-html-eight.vercel.app)
+Endereço público: [https://login-html-eight.vercel.app](https://login-html-eight.vercel.app). Ele serve o que está na branch `main`.
+
+A prévia deste branch já está na Vercel: [login-html-git-cursor-angular-43a1df-gustavos-projects-56b0330a.vercel.app](https://login-html-git-cursor-angular-43a1df-gustavos-projects-56b0330a.vercel.app). A prévia pode pedir autenticação da Vercel.
 
 ## O que dá para fazer
 
